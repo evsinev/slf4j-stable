@@ -1,44 +1,68 @@
 # SLF4J Stable
 
-## Overview
+A drop-in logging bundle that provides a stable, consistent logging setup based on
+[SLF4J](https://www.slf4j.org/) with [Logback](https://logback.qos.ch/) as the implementation.
+Adding a single dependency pulls in the SLF4J API, Logback, and bridges for the legacy
+logging frameworks — all pinned to versions that are known to work together.
 
-SLF4J Stable is a logging configuration package that provides a stable and consistent logging setup using SLF4J with Logback as the implementation.
+## Versions
+
+| Component | Version |
+|-----------|---------|
+| SLF4J     | 2.0.18  |
+| Logback   | 1.5.34  |
+
+These are the only two version numbers in the whole bundle. Every SLF4J module
+(API and bridges) shares the SLF4J version, and every Logback module shares the
+Logback version — see [Dependencies](#dependencies).
 
 ## Features
-- Preconfigured SLF4J 2.0.17 with Logback 1.5.18
-- Includes bridging modules for legacy logging frameworks:
-    - JCL (Jakarta Commons Logging) to SLF4J bridge
-    - Log4j to SLF4J bridge
-    - JUL (java.util.logging) to SLF4J bridge
 
-- Java 21 compatibility
+- Preconfigured SLF4J API with Logback as the backend.
+- Bundled bridges that route legacy logging frameworks into SLF4J:
+  - **jcl-over-slf4j** — Jakarta Commons Logging → SLF4J
+  - **log4j-over-slf4j** — Log4j → SLF4J
+  - **jul-to-slf4j** — `java.util.logging` → SLF4J
+- Built for **Java 21**.
 
 ## Usage
-Add the following dependency to your Maven project:
-``` xml
+
+Add the dependency to your Maven project:
+
+```xml
 <dependency>
     <groupId>com.payneteasy</groupId>
     <artifactId>slf4j-stable</artifactId>
-    <version>1.0-5</version>
+    <version>1.0-7</version>
 </dependency>
 ```
-### Maven Repository
-This project is available in the PaynetEasy Maven repository:
-``` xml
+
+And register the PaynetEasy Maven repository:
+
+```xml
 <repository>
     <id>pne</id>
     <name>payneteasy repo</name>
     <url>https://maven.pne.io</url>
 </repository>
 ```
+
 ## Dependencies
-- SLF4J API 2.0.17
-- Logback Classic 1.5.18
-- Logback Core 1.5.18
-- SLF4J Bridging Modules:
-    - jcl-over-slf4j 2.0.17
-    - log4j-over-slf4j 2.0.17
-    - jul-to-slf4j 2.0.17
+
+Brought in transitively by `slf4j-stable`:
+
+| Module                          | Group              | Version |
+|---------------------------------|--------------------|---------|
+| slf4j-api                       | org.slf4j          | SLF4J   |
+| jcl-over-slf4j                  | org.slf4j          | SLF4J   |
+| log4j-over-slf4j                | org.slf4j          | SLF4J   |
+| jul-to-slf4j                    | org.slf4j          | SLF4J   |
+| logback-classic                 | ch.qos.logback     | Logback |
+| logback-core                    | ch.qos.logback     | Logback |
+
+The **SLF4J** and **Logback** columns refer to the version numbers listed in
+[Versions](#versions).
 
 ## Requirements
+
 - Java 21 or higher
