@@ -47,6 +47,10 @@ And register the PaynetEasy Maven repository:
 </repository>
 ```
 
+> **Migrating an existing project?** See [INTEGRATION.md](INTEGRATION.md) for a
+> step-by-step guide on replacing direct SLF4J/Logback dependencies with this bundle —
+> it's written to be followed by Claude Code or by hand.
+
 ## Dependencies
 
 Brought in transitively by `slf4j-stable`:
