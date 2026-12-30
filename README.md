@@ -9,8 +9,8 @@ logging frameworks — all pinned to versions that are known to work together.
 
 | Component | Version |
 |-----------|---------|
-| SLF4J     | 2.0.18  |
-| Logback   | 1.5.34  |
+| SLF4J     | 2.0.19  |
+| Logback   | 1.6.10  |
 
 These are the only two version numbers in the whole bundle. Every SLF4J module
 (API and bridges) shares the SLF4J version, and every Logback module shares the
