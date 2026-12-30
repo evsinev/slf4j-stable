@@ -129,4 +129,12 @@ Then build and run the app; logging should work with no
 - **Conflicting versions:** if another dependency forces an older slf4j/logback, prefer
   the bundle's versions via `dependencyManagement` rather than re-declaring them.
 - **Logback config:** this bundle ships the libraries, not a `logback.xml`. Keep the
-  consuming project's existing Logback configuration.
+  consuming project's existing Logback configuration, but check it for two things that
+  changed since Logback 1.5.34:
+  - Janino conditions (`<if condition="...">`) are no longer evaluated: the whole `<if>`
+    block, including `<else>`, is skipped with only a warning, so the appenders and
+    loggers inside it are lost. Replace the `condition` attribute with a preceding
+    [`<condition>`](https://logback.qos.ch/manual/configuration.html#conditional) element.
+  - `SiftingAppender` with the default `MDCBasedDiscriminator` replaces an MDC value with
+    `<defaultValue>` if the value is empty, longer than 64 characters, or contains `..`
+    or any of `/ \ $ { } [ ] ( ) | ? * + % , @`.
